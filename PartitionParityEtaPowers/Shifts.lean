@@ -1,0 +1,63 @@
+/-
+Copyright (c) 2026 PartitionParityEtaPowers contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PartitionParityEtaPowers contributors
+-/
+module
+
+public import PartitionParityEtaPowers.Shifts.EtaProfile
+public import PartitionParityEtaPowers.Shifts.Faber.Dilate
+public import PartitionParityEtaPowers.Shifts.Faber.LaurentFrobenius
+public import PartitionParityEtaPowers.Shifts.Faber.Normalization
+public import PartitionParityEtaPowers.Shifts.Hecke.CoprimeComp
+public import PartitionParityEtaPowers.Shifts.Hecke.PrimeRecurrence
+public import PartitionParityEtaPowers.Shifts.Hecke.RecurrentProduct
+public import PartitionParityEtaPowers.Shifts.LevelNineCusps
+public import PartitionParityEtaPowers.Shifts.Modular.EtaPartitionInverse
+public import PartitionParityEtaPowers.Shifts.Modular.EulerProduct
+public import PartitionParityEtaPowers.Shifts.Modular.IntegralFaberPolynomial
+public import PartitionParityEtaPowers.Shifts.Modular.IntegralLaurentExpansion
+public import PartitionParityEtaPowers.Shifts.Modular.LaurentTranslationFilter
+public import PartitionParityEtaPowers.Shifts.Modular.LevelNineFaber
+public import PartitionParityEtaPowers.Shifts.Modular.LevelNineFaberSymmetries
+public import PartitionParityEtaPowers.Shifts.Modular.LevelNineFourier
+public import PartitionParityEtaPowers.Shifts.Modular.LevelNineHeckeFaber
+public import PartitionParityEtaPowers.Shifts.Modular.LevelNineHeckeFourier
+public import PartitionParityEtaPowers.Shifts.Modular.LevelNineReduction
+public import PartitionParityEtaPowers.Shifts.Modular.LevelNineSeries
+public import PartitionParityEtaPowers.Shifts.Modular.LevelNineSymmetries
+public import PartitionParityEtaPowers.Shifts.Modular.MonicLaurentFaber
+public import PartitionParityEtaPowers.Shifts.Modular.PartitionInverse
+public import PartitionParityEtaPowers.Shifts.Modular.WeightZeroCuspExtensionality
+public import PartitionParityEtaPowers.Shifts.Primitive.ArgumentsPole
+public import PartitionParityEtaPowers.Shifts.Primitive.DivisorSplit
+public import PartitionParityEtaPowers.Shifts.Primitive.GroupCoeff
+public import PartitionParityEtaPowers.Shifts.Primitive.GroupedShift
+public import PartitionParityEtaPowers.Shifts.Primitive.PrimeCommutator
+public import PartitionParityEtaPowers.Shifts.Primitive.PrimeOperators
+public import PartitionParityEtaPowers.Shifts.Primitive.RootObjects
+public import PartitionParityEtaPowers.Shifts.Primitive.RootReduction
+public import PartitionParityEtaPowers.Shifts.Rank.BinaryColumns
+public import PartitionParityEtaPowers.Shifts.Rank.ClearPoles
+public import PartitionParityEtaPowers.Shifts.Rank.CuspRingDenominator
+public import PartitionParityEtaPowers.Shifts.Rank.DiscriminantExpansion
+public import PartitionParityEtaPowers.Shifts.Rank.FilteredOddWitness
+public import PartitionParityEtaPowers.Shifts.Rank.JInvariant
+public import PartitionParityEtaPowers.Shifts.Rank.JInvariantGrowth
+public import PartitionParityEtaPowers.Shifts.Rank.LaurentCalculus
+public import PartitionParityEtaPowers.Shifts.Rank.LaurentExpansion
+public import PartitionParityEtaPowers.Shifts.Rank.ProgressionCount
+public import PartitionParityEtaPowers.Shifts.Rank.RationalPullbackGrowth
+public import PartitionParityEtaPowers.Shifts.Rank.ResidueProjection
+public import PartitionParityEtaPowers.Shifts.Rank.ShiftEntryWindow
+public import PartitionParityEtaPowers.Shifts.Rank.TranslateInvariant
+public import PartitionParityEtaPowers.Shifts.Rank.TranslateZero
+public import PartitionParityEtaPowers.Shifts.Rank.Triangularize
+public import PartitionParityEtaPowers.Shifts.Rank.UniquePoleZero
+public import PartitionParityEtaPowers.Shifts.SquareMod
+
+/-!
+# Preliminaries for the shift identities
+
+This module collects the results used in the Faber, primitive-shift, and rank arguments.
+-/

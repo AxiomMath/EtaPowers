@@ -1,0 +1,41 @@
+{
+    "challenge_module": "Challenge.Basic",
+    "solution_module": "Solution.Basic",
+    "theorem_names": [
+        "PartitionParityEtaPowers.Challenge.thm_dilation",
+        "PartitionParityEtaPowers.Challenge.thm_density",
+        "PartitionParityEtaPowers.Challenge.thm_means",
+        "PartitionParityEtaPowers.Challenge.thm_comparison",
+        "PartitionParityEtaPowers.Challenge.thm_etaintro",
+        "PartitionParityEtaPowers.Challenge.thm_local",
+        "PartitionParityEtaPowers.Challenge.lem_dom",
+        "PartitionParityEtaPowers.Challenge.lem_coeff",
+        "PartitionParityEtaPowers.Challenge.thm_primshift",
+        "PartitionParityEtaPowers.Challenge.thm_rank",
+        "PartitionParityEtaPowers.Challenge.lem_manyinputs",
+        "PartitionParityEtaPowers.Challenge.thm_crude",
+        "PartitionParityEtaPowers.Challenge.prop_alternative",
+        "PartitionParityEtaPowers.Challenge.lem_cover",
+        "PartitionParityEtaPowers.Challenge.prop_cover",
+    "PartitionParityEtaPowers.Challenge.lem_squareclass",
+        "PartitionParityEtaPowers.Challenge.lem_grid",
+        "PartitionParityEtaPowers.Challenge.lem_mean_sieve",
+    "PartitionParityEtaPowers.Challenge.lem_interval",
+        "PartitionParityEtaPowers.Challenge.thm_toggle",
+        "PartitionParityEtaPowers.Challenge.lem_words",
+        "PartitionParityEtaPowers.Challenge.thm_cosetlaw",
+        "PartitionParityEtaPowers.Challenge.lem_kerthirteen",
+        "PartitionParityEtaPowers.Challenge.thm_law",
+        "PartitionParityEtaPowers.Challenge.prop_transfer",
+        "PartitionParityEtaPowers.Challenge.thm_exceptionalrange",
+        "PartitionParityEtaPowers.Challenge.lem_scaled",
+        "PartitionParityEtaPowers.Challenge.prop_count",
+        "PartitionParityEtaPowers.Challenge.thm_patterns"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ],
+    "enable_nanoda": true
+}

@@ -1,0 +1,127 @@
+/-
+Copyright (c) 2026 PartitionParityEtaPowers contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PartitionParityEtaPowers contributors
+-/
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.FieldTheory.SeparableClosure
+public import Mathlib.GroupTheory.QuotientGroup.Defs
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.NumberTheory.NumberField.ClassNumber
+public import Mathlib.RingTheory.Frobenius
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import Mathlib.RingTheory.Unramified.Locus
+public import TauCeti.NumberTheory.Chebotarev.PrimeCounting.FrobeniusPrimeCount
+public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RayClassField
+public import TauCeti.NumberTheory.NumberField.Global.RayClass.Basic
+public import TauCeti.NumberTheory.NumberField.Global.RayClass.ClassNumber
+public import TauCeti.NumberTheory.NumberField.Global.RayClass.Modulus
+public import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Wild
+public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Burnside
+
+/-!
+# Number-field inputs for fixed-field prime distributions
+
+This file records the interfaces used in `sec:seed`, `sec:translation`, `sec:law`, and the
+algebraic part of `sec:prime`. Tau Ceti provides the theorems for a single Frobenius class,
+the ray class field, the ray class exact sequence, the local different bound, and the
+pro-`2` Burnside basis theorem. The fixed-field asymptotic has no error term uniform in the fields.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open Filter TauCeti.GlobalNumberFields
+open scoped NumberField Topology
+
+namespace PartitionParityEtaPowers.Inputs
+
+/-- A nonzero prime of `𝓞 K` unramified in `L` whose arithmetic Frobenius has a representative
+in `S`. For conjugation-invariant `S`, the choice of prime above `P` is immaterial.
+Used in `lem:manyinputs`. -/
+def IsUnramifiedFrobeniusIn (K L : Type*) [Field K] [Field L] [NumberField K] [NumberField L]
+    [Algebra K L] (S : Set (L ≃ₐ[K] L)) (P : Ideal (𝓞 K)) : Prop :=
+  P ≠ ⊥ ∧ P.IsPrime ∧ Algebra.IsUnramifiedIn (𝓞 L) P ∧
+    ∃ Q : Ideal (𝓞 L), Q.IsPrime ∧ Q.under (𝓞 K) = P ∧
+      ∃ σ ∈ S, (NumberField.RingOfIntegers.mapAlgHom σ).IsArithFrobAt Q
+
+/-- The number of unramified prime ideals of absolute norm at most `X` with arithmetic
+Frobenius in `S`. Used in `lem:manyinputs`. -/
+def frobeniusPrimeIdealCount (K L : Type*) [Field K] [Field L] [NumberField K] [NumberField L]
+    [Algebra K L] (S : Set (L ≃ₐ[K] L)) (X : ℝ) : ℕ :=
+  Nat.card {P : Ideal (𝓞 K) // IsUnramifiedFrobeniusIn K L S P ∧ (P.absNorm : ℝ) ≤ X}
+
+/-- The fixed-field Chebotarev prime-counting asymptotic, for a union of conjugacy classes.
+The fields and union are fixed before the norm bound tends to infinity.
+Used in `lem:manyinputs`. -/
+def FixedFieldChebotarev : Prop :=
+  ∀ (K L : Type*) [Field K] [Field L] [NumberField K] [NumberField L]
+    [Algebra K L] [IsGalois K L] (S : Set (L ≃ₐ[K] L)),
+    (∀ σ ∈ S, ∀ τ : L ≃ₐ[K] L, τ * σ * τ⁻¹ ∈ S) →
+    Tendsto (fun X : ℝ ↦ (frobeniusPrimeIdealCount K L S X : ℝ) / (X / Real.log X)) atTop
+      (𝓝 ((Nat.card S : ℝ) / Nat.card (L ≃ₐ[K] L)))
+
+/-- A finite Galois field realizes a ray class quotient when its Artin isomorphism sends each
+prime ideal class away from the modulus to arithmetic Frobenius and the field is unramified
+at those primes. Used in `thm:law`. -/
+def IsRayClassQuotientField (K : Type*) [Field K] [NumberField K] (m : Modulus K)
+    (H : Subgroup (RayClassGroup m)) (E : IntermediateField K (SeparableClosure K)) : Prop :=
+  ∃ hE : NumberField E,
+    letI : NumberField E := hE
+    IsGalois K E ∧ ∃ artin : (RayClassGroup m ⧸ H) ≃* (E ≃ₐ[K] E),
+      ∀ P : integralIdealsPrimeTo m, (P : Ideal (𝓞 K)).IsPrime →
+        Algebra.IsUnramifiedIn (𝓞 E) (P : Ideal (𝓞 K)) ∧
+        ∀ Q : Ideal (𝓞 E), Q.IsPrime → Q.under (𝓞 K) = (P : Ideal (𝓞 K)) →
+          (NumberField.RingOfIntegers.mapAlgHom
+            (artin (QuotientGroup.mk' H (idealClass m P)))).IsArithFrobAt Q
+
+/-- Ray class reciprocity and existence for quotients of a ray class group (Milne, CFT,
+Ch. V, Theorems 3.5 and 3.6 and Corollary 3.7), phrased with the prime ideal Artin symbols.
+Used in `thm:law`. -/
+def RayClassQuotientReciprocity : Prop :=
+  ∀ (K : Type*) [Field K] [NumberField K] (m : Modulus K) (H : Subgroup (RayClassGroup m)),
+    ∃! E : IntermediateField K (SeparableClosure K), IsRayClassQuotientField K m H E
+
+/-- The modulus with finite part `n 𝓞 K` and no real places. Used in `thm:law`. -/
+def integerRayModulus (K : Type*) [Field K] [NumberField K] (n : ℕ) [NeZero n] : Modulus K where
+  finitePart := Ideal.span {(n : 𝓞 K)}
+  finitePart_ne_bot := Ideal.span_singleton_eq_bot.not.mpr (Nat.cast_ne_zero.mpr (NeZero.ne n))
+  infinitePart := ∅
+
+/-- The subgroup generated by the classes of rational principal ideals `(b)`, with `b`
+coprime to `n`, modulo `n 𝓞 K`. Used in `thm:law`. -/
+def scalarRayClasses (K : Type*) [Field K] [NumberField K] (n : ℕ) [NeZero n] :
+    Subgroup (RayClassGroup (integerRayModulus K n)) :=
+  Subgroup.closure {c | ∃ (b : ℤ) (I : integralIdealsPrimeTo (integerRayModulus K n)),
+    b.natAbs.Coprime n ∧ (I : Ideal (𝓞 K)) = Ideal.span {(b : 𝓞 K)} ∧
+      c = idealClass (integerRayModulus K n) I}
+
+/-- The ray class group modulo `n 𝓞 K`, further quotiented by rational principal classes.
+Used in `thm:law`. -/
+abbrev ScalarRayClassGroup (K : Type*) [Field K] [NumberField K] (n : ℕ) [NeZero n] :=
+  RayClassGroup (integerRayModulus K n) ⧸ scalarRayClasses K n
+
+/-- The subgroup of residue units generated by reductions of rational integers coprime to `n`.
+Used in `thm:law`. -/
+def scalarResidueUnits (K : Type*) [Field K] [NumberField K] (n : ℕ) [NeZero n] :
+    Subgroup ((𝓞 K ⧸ (integerRayModulus K n).finitePart)ˣ) :=
+  let m := (integerRayModulus K n).finitePart
+  Subgroup.closure {u | ∃ b : ℤ, b.natAbs.Coprime n ∧
+    (u : 𝓞 K ⧸ m) = Ideal.Quotient.mk m (b : 𝓞 K)}
+
+/-- The finite-modulus ray class number formula after killing the rational principal classes.
+In the residue-unit factor one kills both the global units and the scalar residue units
+(Milne, CFT, Ch. V, Theorem 1.7). The class number is the ordinary class number of `K`.
+Used in `cor:exceptionalrange`. -/
+def ScalarRayClassNumberFormula : Prop :=
+  ∀ (K : Type*) [Field K] [NumberField K] (n : ℕ) [NeZero n],
+    let m := (integerRayModulus K n).finitePart
+    let U := (Units.map (Ideal.Quotient.mk m).toMonoidHom).range ⊔ scalarResidueUnits K n
+    Nat.card (ScalarRayClassGroup K n) * Nat.card (↥U) =
+      NumberField.classNumber K * Nat.card ((𝓞 K ⧸ m)ˣ)
+
+end PartitionParityEtaPowers.Inputs

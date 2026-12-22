@@ -1,0 +1,93 @@
+/-
+Copyright (c) 2026 PartitionParityEtaPowers contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PartitionParityEtaPowers contributors
+-/
+module
+
+public import PartitionParityEtaPowers.Trace.Completed.Jets
+public import PartitionParityEtaPowers.Trace.Completed.Lift
+public import PartitionParityEtaPowers.Trace.Completed.Realizes
+public import PartitionParityEtaPowers.Trace.Completed.WindowRestriction
+public import PartitionParityEtaPowers.Trace.Core.Cyclores
+public import PartitionParityEtaPowers.Trace.Core.EtaSupport
+public import PartitionParityEtaPowers.Trace.Core.NormalizedFiniteHaar
+public import PartitionParityEtaPowers.Trace.Core.ProTwo
+public import PartitionParityEtaPowers.Trace.Core.ProTwoGroup
+public import PartitionParityEtaPowers.Trace.Core.Stabilizer
+public import PartitionParityEtaPowers.Trace.Field.Cyclotomic
+public import PartitionParityEtaPowers.Trace.Field.CyclotomicConditioning
+public import PartitionParityEtaPowers.Trace.Field.DifferentExponent
+public import PartitionParityEtaPowers.Trace.Field.DisjointCompositum
+public import PartitionParityEtaPowers.Trace.Field.DyadicFrobeniusCount
+public import PartitionParityEtaPowers.Trace.Field.DyadicLi
+public import PartitionParityEtaPowers.Trace.Field.DyadicSampleTests
+public import PartitionParityEtaPowers.Trace.Field.DyadicTransport
+public import PartitionParityEtaPowers.Trace.Field.EffectiveRelative
+public import PartitionParityEtaPowers.Trace.Field.EffectiveResize
+public import PartitionParityEtaPowers.Trace.Field.FiniteBurnside
+public import PartitionParityEtaPowers.Trace.Field.GaloisDiscrDvd
+public import PartitionParityEtaPowers.Trace.Field.Generators
+public import PartitionParityEtaPowers.Trace.Field.HeckeCutoff
+public import PartitionParityEtaPowers.Trace.Field.JetDetection
+public import PartitionParityEtaPowers.Trace.Field.LogDiscriminant
+public import PartitionParityEtaPowers.Trace.Field.RamificationCompositum
+public import PartitionParityEtaPowers.Trace.Field.ReducedHecke
+public import PartitionParityEtaPowers.Trace.Field.RelativeRatio
+public import PartitionParityEtaPowers.Trace.Field.TraceDegree
+public import PartitionParityEtaPowers.Trace.Field.TraceTranslates
+public import PartitionParityEtaPowers.Trace.Flip.Corner
+public import PartitionParityEtaPowers.Trace.Flip.Flip
+public import PartitionParityEtaPowers.Trace.Flip.WordProjection
+public import PartitionParityEtaPowers.Trace.Frobenius.Grades
+public import PartitionParityEtaPowers.Trace.Frobenius.Lift
+public import PartitionParityEtaPowers.Trace.Frobenius.Piece
+public import PartitionParityEtaPowers.Trace.Frobenius.PrimeApprox
+public import PartitionParityEtaPowers.Trace.Frobenius.Representative
+public import PartitionParityEtaPowers.Trace.Kernel.CyclicSpan
+public import PartitionParityEtaPowers.Trace.Kernel.ExceptionalPivots
+public import PartitionParityEtaPowers.Trace.Kernel.ExceptionalTheta
+public import PartitionParityEtaPowers.Trace.Kernel.Grade23Injection
+public import PartitionParityEtaPowers.Trace.Kernel.HeckeCutoff
+public import PartitionParityEtaPowers.Trace.Kernel.MonskyGradedKernel
+public import PartitionParityEtaPowers.Trace.Kernel.MonskyInterleave
+public import PartitionParityEtaPowers.Trace.Kernel.ThetaAnnihilation
+public import PartitionParityEtaPowers.Trace.Probability.AffineBilinearBias
+public import PartitionParityEtaPowers.Trace.Probability.BinarySignOrthogonality
+public import PartitionParityEtaPowers.Trace.Probability.CosetHaarRefinement
+public import PartitionParityEtaPowers.Trace.Probability.EtaHaarBridge
+public import PartitionParityEtaPowers.Trace.Probability.EtaTensorRankMatch
+public import PartitionParityEtaPowers.Trace.Probability.ExactPairMultiplicities
+public import PartitionParityEtaPowers.Trace.Probability.FiniteCosetHaar
+public import PartitionParityEtaPowers.Trace.Probability.FiniteGradeCoset
+public import PartitionParityEtaPowers.Trace.Probability.FixedChebotarevPushforward
+public import PartitionParityEtaPowers.Trace.Probability.FourierRestrictionUniform
+public import PartitionParityEtaPowers.Trace.Probability.FreeTranslateBias
+public import PartitionParityEtaPowers.Trace.Probability.RestrictedContractionRank
+public import PartitionParityEtaPowers.Trace.Probability.WindowEval
+public import PartitionParityEtaPowers.Trace.Ray.Coordinate
+public import PartitionParityEtaPowers.Trace.Ray.Hecke
+public import PartitionParityEtaPowers.Trace.Ray.Ideals
+public import PartitionParityEtaPowers.Trace.Ray.IntegralModel
+public import PartitionParityEtaPowers.Trace.Ray.NormRepresentations
+public import PartitionParityEtaPowers.Trace.Ray.Orbit
+public import PartitionParityEtaPowers.Trace.Ray.QuadraticField
+public import PartitionParityEtaPowers.Trace.Ray.Representations
+public import PartitionParityEtaPowers.Trace.Ray.Step
+public import PartitionParityEtaPowers.Trace.RayClass.Descent
+public import PartitionParityEtaPowers.Trace.RayClass.Event
+public import PartitionParityEtaPowers.Trace.RayClass.FixedPrimeLaw
+public import PartitionParityEtaPowers.Trace.RayClass.GoverningField
+public import PartitionParityEtaPowers.Trace.RayClass.PrimeLaw
+public import PartitionParityEtaPowers.Trace.RayClass.QuotientReciprocity
+public import PartitionParityEtaPowers.Trace.RayClass.ScalarGroup
+public import PartitionParityEtaPowers.Trace.RayClass.Transport
+public import PartitionParityEtaPowers.Trace.Words.CH
+public import PartitionParityEtaPowers.Trace.Words.Filtration
+public import PartitionParityEtaPowers.Trace.Words.Growth
+
+/-!
+# Frobenius traces and distributions of eta powers
+
+Preparatory lemmas for `sec:translation`, `sec:law` and `sec:prime`.
+-/
